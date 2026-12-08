@@ -292,6 +292,22 @@ h4 {
 
 
 /* =====================================================
+   GALLERY MORE BUTTON
+===================================================== */
+
+.gallery-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* Reset top margin for the button inside this specific container */
+.gallery-more .see-more {
+    margin-top: 0;
+}
+
+
+/* =====================================================
    MODAL
 ===================================================== */
 
@@ -714,6 +730,12 @@ footer {
     }
 
 
+    /* GALLERY MORE */
+    .gallery-more {
+        margin-top: 40px;
+    }
+
+
     /* MODAL */
 
     .modal {
@@ -826,6 +848,12 @@ footer {
         height: auto;
 
         object-fit: contain;
+    }
+
+
+    /* GALLERY MORE */
+    .gallery-more {
+        margin-top: 30px;
     }
 
 
@@ -1160,6 +1188,11 @@ footer {
                     data-link="https://mscbuild.github.io/work/101"
                 >
 
+            </div>
+
+            <!-- More Button Below Images -->
+            <div class="gallery-more">
+                <a href="#" class="see-more">More</a>
             </div>
 
         </div>
