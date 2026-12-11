@@ -8,1291 +8,1304 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
     <meta http-equiv="ClearType" content="true" />
-	<meta name="format-detection" content="date=no">
-	<meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="date=no">
+    <meta name="format-detection" content="telephone=no">
     <meta name="format-detection" content="address=no">
     <meta name="format-detection" content="email=no">
     <meta name="referrer" content="no-referrer">
-	 <!-- FOR IE9 below -->
-	<!--[if lt IE 9]>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
-    <!-- Favicon -->
+    <!--[if lt IE 9]>
+    <script src="js/respond.min.js"></script>
+    <![endif]-->
     <link rel="shortcut icon" type="image/x-icon" href="https://mscbuild.github.io/about/favicon.ico">
 
     <title>Portfolio Project</title>
 
     <style>
-      * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-
-    background: #1D1F20;
-    color: #fff;
-
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-a {
-    text-decoration: none;
-}
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    z-index: 1000;
-
-    height: 80px;
-    padding: 0 50px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: rgba(10, 10, 10, 0.92);
-    backdrop-filter: blur(20px);
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-
-    transition: all 0.3s ease;
-}
-
-
-/* Logo */
-
-.nav-logo {
-    color: #fff;
-
-    font-size: 28px;
-    font-weight: 700;
-
-    letter-spacing: 1px;
-
-    transition: opacity 0.3s ease;
-}
-
-.nav-logo:hover {
-    opacity: 0.7;
-}
-
-
-/* Navigation links */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-
-    gap: 35px;
-
-    list-style: none;
-}
-
-.nav-links a {
-    position: relative;
-
-    color: #aaa;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    transition: color 0.3s ease;
-}
-
-.nav-links a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: -7px;
-
-    width: 0;
-    height: 1px;
-
-    background: #fff;
-
-    transition: width 0.3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #fff;
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-    width: 100%;
-}
-
-
-/* CTA */
-
-.nav-cta {
-    padding: 12px 22px;
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 2px;
-
-    color: #fff;
-
-    font-size: 10px;
-    font-weight: 600;
-
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-
-    transition: all 0.3s ease;
-}
-
-.nav-cta:hover {
-    background: #fff;
-    color: #111;
-}
-
-
-/* Mobile menu button */
-
-.nav-menu-btn {
-    display: none;
-
-    width: 44px;
-    height: 44px;
-
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 50%;
-
-    background: transparent;
-    color: #fff;
-
-    font-size: 24px;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
-}
-
-.nav-menu-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-
-/* =====================================================
-   MAIN
-===================================================== */
-
-main {
-    flex: 1;
-
-    width: 100%;
-
-    padding-top: 120px;
-    padding-bottom: 80px;
-}
-
-.container {
-    width: min(1400px, 100%);
-
-    margin: 0 auto;
-
-    padding: 0 25px;
-}
-
-
-/* Page title */
-
-h4 {
-    margin-bottom: 40px;
-
-    color: #fff;
-
-    text-align: center;
-
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 500;
-
-    letter-spacing: -1px;
-}
-
-
-/* =====================================================
-   GALLERY
-===================================================== */
-
-.gallery {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 20px;
-
-    align-items: start;
-}
-
-
-/*
-    IMPORTANT:
-
-    height: auto;
-    вместо фиксированной высоты.
-
-    Благодаря этому изображения сохраняют
-    свои реальные пропорции и не обрезаются.
-*/
-
-.gallery-item {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    border-radius: 4px;
-
-    cursor: pointer;
-
-    object-fit: contain;
-
-    transition:
-        transform 0.4s ease,
-        opacity 0.4s ease,
-        filter 0.4s ease;
-}
-
-.gallery-item:hover {
-    transform: scale(1.03);
-
-    opacity: 0.85;
-
-    filter: brightness(1.1);
-}
-
-
-/* =====================================================
-   GALLERY MORE BUTTON
-===================================================== */
-
-.gallery-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 50px;
-}
-
-/* Reset top margin for the button inside this specific container */
-.gallery-more .see-more {
-    margin-top: 0;
-}
-
-
-/* =====================================================
-   MODAL
-===================================================== */
-
-.modal {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 2000;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 30px;
-
-    background: rgba(0, 0, 0, 0.92);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity 0.3s ease,
-        visibility 0.3s ease;
-}
-
-.modal.show {
-    opacity: 1;
-
-    visibility: visible;
-}
-
-
-/* Modal container */
-
-.modal-box {
-    position: relative;
-
-    width: min(1000px, 95vw);
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    animation: zoomIn 0.35s ease;
-}
-
-
-/* Modal image */
-
-.modal-content {
-    display: block;
-
-    width: auto;
-
-    max-width: 100%;
-
-    max-height: 70vh;
-
-    object-fit: contain;
-
-    border-radius: 5px;
-
-    box-shadow:
-        0 20px 80px rgba(0, 0, 0, 0.6);
-}
-
-
-/* Modal animation */
-
-@keyframes zoomIn {
-
-    from {
-        transform: scale(0.85);
-    }
-
-    to {
-        transform: scale(1);
-    }
-
-}
-
-
-/* =====================================================
-   CLOSE BUTTON
-===================================================== */
-
-.close {
-    position: fixed;
-
-    top: 25px;
-    right: 35px;
-
-    z-index: 10;
-
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    color: #fff;
-
-    font-size: 35px;
-    font-weight: 300;
-
-    cursor: pointer;
-
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
-    border-radius: 50%;
-
-    background: transparent;
-
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease;
-}
-
-.close:hover {
-    background: rgba(255, 255, 255, 0.15);
-
-    transform: rotate(90deg);
-}
-
-
-/* =====================================================
-   MODAL CAPTION
-===================================================== */
-
-.caption {
-    margin-top: 18px;
-
-    color: #fff;
-
-    font-size: 20px;
-    font-weight: 500;
-
-    text-align: center;
-}
-
-
-/* =====================================================
-   SEE MORE BUTTON
-===================================================== */
-
-.see-more {
-    display: inline-block;
-
-    margin-top: 18px;
-
-    padding: 12px 28px;
-
-    border: 1px solid rgba(255, 255, 255, 0.4);
-
-    color: #fff;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    letter-spacing: 2px;
-
-    text-transform: uppercase;
-
-    transition: all 0.3s ease;
-}
-
-.see-more:hover {
-    background: #fff;
-
-    color: #111;
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer {
-    margin-top: auto;
-
-    padding: 35px 20px;
-
-    background: #111;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-    text-align: center;
-}
-
-.footer-content {
-    width: min(1200px, 100%);
-
-    margin: 0 auto;
-}
-
-.footer-logo {
-    margin-bottom: 10px;
-
-    color: #fff;
-
-    font-size: 22px;
-    font-weight: 700;
-}
-
-.footer-text {
-    color: #777;
-
-    font-size: 13px;
-}
-
-.footer-links {
-    margin-top: 15px;
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 25px;
-
-    list-style: none;
-}
-
-.footer-links a {
-    color: #888;
-
-    font-size: 11px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: #fff;
-}
-
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 1100px) {
-
-    .navbar {
-        padding: 0 30px;
-    }
-
-    .nav-links {
-        gap: 22px;
-    }
-
-    .nav-cta {
-        display: none;
-    }
-
-
-    /*
-        3 изображения в ряд
-    */
-
-    .gallery {
-        grid-template-columns: repeat(3, 1fr);
-
-        gap: 18px;
-    }
-
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 768px) {
-
-    /* NAVBAR */
-
-    .navbar {
-        height: 70px;
-
-        padding: 0 20px;
-    }
-
-
-    /* Mobile menu button */
-
-    .nav-menu-btn {
-        display: flex;
-    }
-
-
-    /*
-        Mobile navigation
-    */
-
-    .nav-links {
-        position: absolute;
-
-        top: 70px;
-        left: 0;
-        right: 0;
-
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        gap: 0;
-
-        padding: 10px 20px 20px;
-
-        background: rgba(10, 10, 10, 0.98);
-
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-        opacity: 0;
-
-        visibility: hidden;
-
-        transform: translateY(-10px);
-
-        transition:
-            opacity 0.3s ease,
-            visibility 0.3s ease,
-            transform 0.3s ease;
-    }
-
-
-    /* Open menu */
-
-    .nav-links.active {
-        opacity: 1;
-
-        visibility: visible;
-
-        transform: translateY(0);
-    }
-
-
-    .nav-links li {
-        width: 100%;
-    }
-
-
-    .nav-links a {
-        display: block;
-
-        padding: 16px 5px;
-
-        font-size: 12px;
-    }
-
-
-    /*
-        Убираем линию под пунктами
-        в мобильном меню.
-    */
-
-    .nav-links a::after {
-        display: none;
-    }
-
-
-    /* MAIN */
-
-    main {
-        padding-top: 100px;
-
-        padding-bottom: 50px;
-    }
-
-    .container {
-        padding: 0 15px;
-    }
-
-
-    h1 {
-        margin-bottom: 25px;
-
-        font-size: 34px;
-    }
-
-
-    /*
-        2 изображения в ряд
-    */
-
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-
-        gap: 12px;
-    }
-
-
-    /*
-        IMPORTANT:
-
-        Никакой фиксированной высоты!
-
-        Изображение полностью видно.
-    */
-
-    .gallery-item {
-        width: 100%;
-
-        height: auto;
-
-        object-fit: contain;
-
-        border-radius: 4px;
-    }
-
-
-    /* GALLERY MORE */
-    .gallery-more {
-        margin-top: 40px;
-    }
-
-
-    /* MODAL */
-
-    .modal {
-        padding: 15px;
-    }
-
-    .modal-box {
-        width: 100%;
-    }
-
-    .modal-content {
-        width: 100%;
-
-        max-width: 100%;
-
-        max-height: 65vh;
-
-        object-fit: contain;
-    }
-
-
-    /* CLOSE */
-
-    .close {
-        top: 15px;
-
-        right: 15px;
-
-        width: 40px;
-
-        height: 40px;
-
-        font-size: 28px;
-    }
-
-
-    /* CAPTION */
-
-    .caption {
-        margin-top: 15px;
-
-        font-size: 17px;
-    }
-
-
-    /* SEE MORE */
-
-    .see-more {
-        margin-top: 15px;
-
-        padding: 11px 22px;
-
-        font-size: 10px;
-    }
-
-}
-
-
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
-
-@media (max-width: 480px) {
-
-    .navbar {
-        padding: 0 15px;
-    }
-
-
-    .nav-logo {
-        font-size: 24px;
-    }
-
-
-    main {
-        padding-top: 90px;
-
-        padding-bottom: 40px;
-    }
-
-
-    .container {
-        padding: 0 12px;
-    }
-
-
-    h1 {
-        margin-bottom: 20px;
-
-        font-size: 30px;
-    }
-
-
-    /*
-        1 изображение в ряд.
-
-        Изображение НЕ обрезается.
-    */
-
-    .gallery {
-        grid-template-columns: 1fr;
-
-        gap: 15px;
-    }
-
-
-    .gallery-item {
-        width: 100%;
-
-        height: auto;
-
-        object-fit: contain;
-    }
-
-
-    /* GALLERY MORE */
-    .gallery-more {
-        margin-top: 30px;
-    }
-
-
-    /* MODAL */
-
-    .modal {
-        padding: 10px;
-    }
-
-    .modal-content {
-        max-height: 60vh;
-    }
-
-
-    /* FOOTER */
-
-    footer {
-        padding: 30px 15px;
-    }
-
-
-    .footer-links {
-        flex-direction: column;
-
-        gap: 12px;
-    }
-
-}
-
-
-/* =====================================================
-   EXTRA SMALL DEVICES
-===================================================== */
-
-@media (max-width: 360px) {
-
-    h1 {
-        font-size: 27px;
-    }
-
-
-    .gallery {
-        gap: 12px;
-    }
-
-
-    .gallery-item {
-        border-radius: 3px;
-    }
-
-
-    .caption {
-        font-size: 15px;
-    }
-
-
-    .see-more {
-        padding: 10px 18px;
-    }
-
-}
-
-
-/* =====================================================
-   REDUCE MOTION
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-
-        transition-duration: 0.01ms !important;
-
-        animation-duration: 0.01ms !important;
-
-        animation-iteration-count: 1 !important;
-    }
-
-}
-
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #1D1F20;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 80px;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-logo:hover { opacity: 0.7; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: #fff; }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+
+        .nav-cta {
+            padding: 12px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        .nav-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            background: transparent;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        main {
+            flex: 1;
+            width: 100%;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            width: min(1400px, 100%);
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* Section common */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-label {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: "— ";
+            color: #fff;
+        }
+
+        h4 {
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .section-title {
+            margin-bottom: 25px;
+            color: #fff;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+        }
+
+        .section-text {
+            color: #999;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 640px;
+        }
+
+        .section-text p + p {
+            margin-top: 18px;
+        }
+
+        /* =====================================================
+           ABOUT
+        ====================================================== */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(20%);
+            transition: filter 0.4s ease, transform 0.4s ease;
+        }
+
+        .about-image:hover {
+            filter: grayscale(0%);
+            transform: scale(1.01);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-number {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 500;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* =====================================================
+           CAROUSEL
+        ====================================================== */
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent 0,
+                #000 6%,
+                #000 94%,
+                transparent 100%
+            );
+                    mask-image: linear-gradient(
+                to right,
+                transparent 0,
+                #000 6%,
+                #000 94%,
+                transparent 100%
+            );
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            will-change: transform;
+            animation: scrollRight 80s linear infinite;
+        }
+
+        .carousel:hover .carousel-track,
+        .carousel.paused .carousel-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollRight {
+            from { transform: translate3d(-50%, 0, 0); }
+            to   { transform: translate3d(0, 0, 0); }
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            width: 450px;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            cursor: pointer;
+            object-fit: cover;
+            transition:
+                transform 0.4s ease,
+                opacity 0.4s ease,
+                filter 0.4s ease;
+        }
+
+        .carousel-item:hover {
+            transform: scale(1.03);
+            opacity: 0.85;
+            filter: brightness(1.1);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            background: transparent;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        .carousel-toggle {
+            padding: 10px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+            background: transparent;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-toggle:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        /* =====================================================
+           SERVICES
+        ====================================================== */
+
+        .services-intro {
+            max-width: 720px;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            position: relative;
+            padding: 40px 35px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.5s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+
+        .service-number {
+            color: #444;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .service-title {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            margin-bottom: 15px;
+        }
+
+        .service-desc {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease, gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: #fff;
+            gap: 14px;
+        }
+
+        /* =====================================================
+           JOURNAL
+        ====================================================== */
+
+        .journal-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .journal-intro .section-text {
+            max-width: 500px;
+        }
+
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .journal-card {
+            display: block;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .journal-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .journal-image-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 22px;
+            background: #111;
+        }
+
+        .journal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.4s ease;
+            filter: grayscale(30%);
+        }
+
+        .journal-card:hover .journal-image {
+            transform: scale(1.06);
+            filter: grayscale(0%);
+        }
+
+        .journal-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .journal-category {
+            color: #aaa;
+        }
+
+        .journal-meta-divider {
+            width: 20px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .journal-title {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .journal-card:hover .journal-title {
+            color: #ddd;
+        }
+
+        .journal-excerpt {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           GALLERY MORE BUTTON
+        ====================================================== */
+
+        .gallery-more {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .gallery-more .see-more {
+            margin-top: 0;
+        }
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.92);
+            opacity: 0;
+            visibility: hidden;
+            transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            position: relative;
+            width: min(1000px, 95vw);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: zoomIn 0.35s ease;
+        }
+
+        .modal-content {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 5px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.85); }
+            to   { transform: scale(1); }
+        }
+
+        .modal-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 300;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-prev { left: 25px; }
+        .modal-next { right: 25px; }
+
+        .modal-counter {
+            margin-top: 10px;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .close {
+            position: fixed;
+            top: 25px;
+            right: 35px;
+            z-index: 10;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 35px;
+            font-weight: 300;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            background: transparent;
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(90deg);
+        }
+
+        .caption {
+            margin-top: 18px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .see-more {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .see-more:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+            margin-top: auto;
+            padding: 35px 20px;
+            background: #111;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .footer-content {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            margin-bottom: 10px;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #888;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover { color: #fff; }
+
+        /* =====================================================
+           TABLET
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+            .navbar { padding: 0 30px; }
+            .nav-links { gap: 22px; }
+            .nav-cta { display: none; }
+
+            .carousel-item { width: 280px; }
+
+            .about-grid { gap: 50px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .journal-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 768px) {
+            .navbar { height: 70px; padding: 0 20px; }
+            .nav-menu-btn { display: flex; }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px 20px;
+                background: rgba(10, 10, 10, 0.98);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition:
+                    opacity 0.3s ease,
+                    visibility 0.3s ease,
+                    transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-links li { width: 100%; }
+            .nav-links a { display: block; padding: 16px 5px; font-size: 12px; }
+            .nav-links a::after { display: none; }
+
+            main { padding-top: 100px; padding-bottom: 50px; }
+            .container { padding: 0 15px; }
+
+            .section { padding: 60px 0; }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image { height: 400px; }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            .stat-number { font-size: 26px; }
+            .stat-label { font-size: 9px; letter-spacing: 1px; }
+
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .service-card { padding: 30px 25px; }
+
+            .journal-grid { grid-template-columns: 1fr; gap: 40px; }
+            .journal-intro { flex-direction: column; align-items: flex-start; }
+
+            .carousel-item { width: 240px; }
+            .carousel-track { gap: 14px; }
+
+            .gallery-more { margin-top: 40px; }
+
+            .modal { padding: 15px; }
+            .modal-box { width: 100%; }
+            .modal-content {
+                width: 100%;
+                max-width: 100%;
+                max-height: 65vh;
+                object-fit: contain;
+            }
+
+            .modal-nav { width: 42px; height: 42px; font-size: 22px; }
+            .modal-prev { left: 12px; }
+            .modal-next { right: 12px; }
+
+            .close { top: 15px; right: 15px; width: 40px; height: 40px; font-size: 28px; }
+            .caption { margin-top: 15px; font-size: 17px; }
+            .see-more { margin-top: 15px; padding: 11px 22px; font-size: 10px; }
+        }
+
+        /* =====================================================
+           SMALL MOBILE
+        ====================================================== */
+
+        @media (max-width: 480px) {
+            .navbar { padding: 0 15px; }
+            .nav-logo { font-size: 24px; }
+            main { padding-top: 90px; padding-bottom: 40px; }
+            .container { padding: 0 12px; }
+
+            .section { padding: 50px 0; }
+            .about-image { height: 320px; }
+
+            .carousel-item { width: 300px; }
+            .carousel-track { gap: 12px; animation-duration: 40s; }
+
+            .gallery-more { margin-top: 30px; }
+
+            .modal { padding: 10px; }
+            .modal-content { max-height: 60vh; }
+
+            footer { padding: 30px 15px; }
+            .footer-links { flex-direction: column; gap: 12px; }
+        }
+
+        @media (max-width: 360px) {
+            .carousel-item { width: 180px; }
+            .carousel-item { border-radius: 3px; }
+            .caption { font-size: 15px; }
+            .see-more { padding: 10px 18px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 
 <body>
-
 
     <!-- =========================
          NAVIGATION
     ========================= -->
 
     <nav class="navbar">
-
-        <a href="#" class="nav-logo">
-            M.
-        </a>
+        <a href="#" class="nav-logo">M.</a>
 
         <ul class="nav-links" id="navLinks">
-
-            <li>
-                <a href="https://mscbuild.github.io/" class="active">Home</a>
-            </li>
-
-            <li>
-                <a href="#about">About</a>
-            </li>
-
-            <li>
-                <a href="#work">Work</a>
-            </li>
-
-            <li>
-                <a href="#services">Services</a>
-            </li>
-
-            <li>
-                <a href="#journal">Journal</a>
-            </li>
-
-            <li>
-                <a href="https://goo.su/Ggk7f">Contact</a>
-            </li>
-
+            <li><a href="https://mscbuild.github.io/" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#journal">Journal</a></li>
+            <li><a href="https://goo.su/Ggk7f">Contact</a></li>
         </ul>
 
-        <a href="https://goo.su/Ggk7f" class="nav-cta">
-            Let's Work Together
-        </a>
+        <a href="https://goo.su/Ggk7f" class="nav-cta">Let's Work Together</a>
 
-        <button
-            class="nav-menu-btn"
-            id="menuBtn"
-            aria-label="Open menu"
-            aria-expanded="false">
-            ☰
-        </button>
-
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </nav>
-
 
     <!-- =========================
          MAIN
     ========================= -->
 
-    <main id="work">
-
+    <main>
         <div class="container">
 
-            <h4>Selected Projects Where Architecture Meets Execution</h4>
+            <!-- =========================
+                 ABOUT
+            ========================= -->
 
-            <div class="gallery">
+            <section class="section" id="about">
+                <span class="section-label">About</span>
 
-                <!-- 01 -->
-                <img
-                    src="assets/portf/01.png"
-                    alt="Tattoo salon"
-                    class="gallery-item"
-                    data-title="Tattoo salon"
-                    data-link="https://mscbuild.github.io/work/tatu"
-                >
+                <div class="about-grid">
 
-                <!-- 02 -->
-                <img
-                    src="assets/portf/02.png"
-                    alt="Living room"
-                    class="gallery-item"
-                    data-title="Living room"
-                    data-link="https://mscbuild.github.io/work/room"
-                >
+                    <div>
+                        <h2 class="section-title">
+                            Designing digital experiences with architectural precision.
+                        </h2>
 
-                <!-- 03 -->
-                <img
-                    src="assets/portf/03.png"
-                    alt="Portfolio"
-                    class="gallery-item"
-                    data-title="Portfolio"
-                    data-link="https://mscbuild.github.io/work/index.html"
-                >
+                        <div class="section-text">
+                            <p>
+                                I'm a multidisciplinary designer and developer based in Riga, working at the intersection of architecture, brand, and interactive technology. For over a decade, I've helped studios, founders, and cultural institutions translate complex ideas into calm, considered digital products.
+                            </p>
+                            <p>
+                                My approach is rooted in structure — every layout, every transition, every typeface is chosen with intent. I believe the best interfaces feel inevitable: quiet on the surface, deeply considered underneath.
+                            </p>
+                            <p>
+                                Currently available for select projects and long-term collaborations.
+                            </p>
+                        </div>
 
-                <!-- 04 -->
-                <img
-                    src="assets/portf/04.png"
-                    alt="Restaurant"
-                    class="gallery-item"
-                    data-title="Restaurant"
-                    data-link="https://mscbuild.github.io/work/rest"
-                >
+                        <div class="about-stats">
+                            <div>
+                                <div class="stat-number">12+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                            <div>
+                                <div class="stat-number">84</div>
+                                <div class="stat-label">Projects Delivered</div>
+                            </div>
+                            <div>
+                                <div class="stat-number">26</div>
+                                <div class="stat-label">Global Clients</div>
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- 05 -->
-                <img
-                    src="assets/portf/05.png"
-                    alt="Jurmala room"
-                    class="gallery-item"
-                    data-title="Jurmala room"
-                    data-link="https://mscbuild.github.io/work/spa"
-                >
+                    <img
+                        src="https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?w=900&q=80&auto=format&fit=crop"
+                        alt="Designer workspace"
+                        class="about-image"
+                    >
 
-                <!-- 06 -->
-                <img
-                    src="assets/portf/06.png"
-                    alt="Agency"
-                    class="gallery-item"
-                    data-title="Agency digital"
-                    data-link="https://mscbuild.github.io/work/aurelia"
-                >
+                </div>
+            </section>
 
-                <!-- 07 -->
-                <img
-                    src="assets/portf/07.png"
-                    alt="Luxury Builder"
-                    class="gallery-item"
-                    data-title="Luxury Builder"
-                    data-link="https://mscbuild.github.io/work/dom"
-                >
+            <!-- =========================
+                 WORK
+            ========================= -->
 
-                <!-- 08 -->
-                <img
-                    src="assets/portf/08.png"
-                    alt="Track your Fitness"
-                    class="gallery-item"
-                    data-title="Track your Fitness"
-                    data-link="https://codepen.io/jrck/full/jEbMeOd"
-                >
+            <section class="section" id="work">
 
-                <!-- 09 -->
-                <img
-                    src="assets/portf/09.png"
-                    alt="Hotel"
-                    class="gallery-item"
-                    data-title="Hotel"
-                    data-link="https://codepen.io/jrck/full/GgWqBae"
-                >
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 50px;">
+                    <span class="section-label">Selected Work</span>
+                    <h4 style="margin-bottom: 20px;">Where Architecture Meets Execution</h4>
+                    <p class="section-text" style="margin: 0 auto;">
+                        A curated selection of recent projects spanning web design, brand identity, interactive experiences, and digital product — each built with attention to craft and clarity.
+                    </p>
+                </div>
 
-                <!-- 10 -->
-                <img
-                    src="assets/portf/10.png"
-                    alt="3D website"
-                    class="gallery-item"
-                    data-title="3d website"
-                    data-link="https://mscbuild.github.io/3D-graphics/abstr.html"
-                >
+                <div class="carousel" id="carousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <img src="assets/portf/01.png" alt="Tattoo salon" class="carousel-item"
+                             data-title="Tattoo salon" data-link="https://mscbuild.github.io/work/tatu">
+                        <img src="assets/portf/02.png" alt="Living room" class="carousel-item"
+                             data-title="Living room" data-link="https://mscbuild.github.io/work/room">
+                        <img src="assets/portf/03.png" alt="Portfolio" class="carousel-item"
+                             data-title="Portfolio" data-link="https://mscbuild.github.io/work/index.html">
+                        <img src="assets/portf/04.png" alt="Restaurant" class="carousel-item"
+                             data-title="Restaurant" data-link="https://mscbuild.github.io/work/rest">
+                        <img src="assets/portf/05.png" alt="Jurmala room" class="carousel-item"
+                             data-title="Jurmala room" data-link="https://mscbuild.github.io/work/spa">
+                        <img src="assets/portf/06.png" alt="Agency" class="carousel-item"
+                             data-title="Agency digital" data-link="https://mscbuild.github.io/work/aurelia">
+                        <img src="assets/portf/07.png" alt="Luxury Builder" class="carousel-item"
+                             data-title="Luxury Builder" data-link="https://mscbuild.github.io/work/dom">
+                        <img src="assets/portf/08.png" alt="Track your Fitness" class="carousel-item"
+                             data-title="Track your Fitness" data-link="https://codepen.io/jrck/full/jEbMeOd">
+                        <img src="assets/portf/09.png" alt="Hotel" class="carousel-item"
+                             data-title="Hotel" data-link="https://codepen.io/jrck/full/GgWqBae">
+                        <img src="assets/portf/10.png" alt="3D website" class="carousel-item"
+                             data-title="3d website" data-link="https://mscbuild.github.io/3D-graphics/abstr.html">
+                        <img src="assets/portf/11.png" alt="Events" class="carousel-item"
+                             data-title="Mainstage - Events Summit" data-link="https://mscbuild.framer.website/">
+                        <img src="assets/portf/12.png" alt="Luxx perfumery" class="carousel-item"
+                             data-title="Luxx perfumery shop" data-link="https://parfumlv.framer.website/">
+                        <img src="assets/portf/13.png" alt="Bakery Pate" class="carousel-item"
+                             data-title="Bakery Pate" data-link="https://mscbuild.github.io/work/pate">
+                        <img src="assets/portf/14.png" alt="Luxury Hotel" class="carousel-item"
+                             data-title="Luxury Hotel" data-link="https://mscbuild.github.io/work/hotel">
+                        <img src="assets/portf/15.png" alt="Social dashboard" class="carousel-item"
+                             data-title="Social media dashboard" data-link="https://codepen.io/jrck/full/ZYezZVe">
+                        <img src="assets/portf/16.png" alt="Church website" class="carousel-item"
+                             data-title="Church website" data-link="https://mscbuild.github.io/work/neon">
+                        <img src="assets/portf/17.png" alt="Web developer" class="carousel-item"
+                             data-title="Web developer" data-link="https://mscbuild.github.io/work/afa_energy">
+                        <img src="assets/portf/18.png" alt="Business" class="carousel-item"
+                             data-title="Business" data-link="https://luxx-cfea31.webflow.io/">
+                        <img src="assets/portf/app-1.png" alt="Cyber securety" class="carousel-item"
+                             data-title="Cyber securety" data-link="https://goo.su/D5zOLW">
+                        <img src="assets/portf/dev-6.png" alt="Game website" class="carousel-item"
+                             data-title="Game website" data-link="https://mscbuild.github.io/work/101">
+                    </div>
+                </div>
 
-                <!-- 11 -->
-                <img
-                    src="assets/portf/11.png"
-                    alt="Events"
-                    class="gallery-item"
-                    data-title="Mainstage - Events Summit"
-                    data-link="https://mscbuild.framer.website/"
-                >
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevBtn" aria-label="Previous">‹</button>
+                    <button class="carousel-toggle" id="toggleBtn">Pause</button>
+                    <button class="carousel-btn" id="nextBtn" aria-label="Next">›</button>
+                </div>
 
-                <!-- 12 -->
-                <img
-                    src="assets/portf/12.png"
-                    alt="Luxx perfumery"
-                    class="gallery-item"
-                    data-title="Luxx perfumery shop"
-                    data-link="https://parfumlv.framer.website/"
-                >
+                <div class="gallery-more">
+                    <a href="#" class="see-more">More</a>
+                </div>
+            </section>
 
-                <!-- 13 -->
-                <img
-                    src="assets/portf/13.png"
-                    alt="Bakery Pate"
-                    class="gallery-item"
-                    data-title="Bakery Pate"
-                    data-link="https://mscbuild.github.io/work/pate"
-                >
+            <!-- =========================
+                 SERVICES
+            ========================= -->
 
-                <!-- 14 -->
-                <img
-                    src="assets/portf/14.png"
-                    alt="Luxury Hotel"
-                    class="gallery-item"
-                    data-title="Luxury Hotel"
-                    data-link="https://mscbuild.github.io/work/hotel"
-                >
+            <section class="section" id="services">
 
-                <!-- 15 -->
-                <img
-                    src="assets/portf/15.png"
-                    alt="Social dashboard"
-                    class="gallery-item"
-                    data-title="Social media dashboard"
-                    data-link="https://codepen.io/jrck/full/ZYezZVe"
-                >
+                <div class="services-intro">
+                    <span class="section-label">Services</span>
+                    <h2 class="section-title">What I do, and how I work.</h2>
+                    <p class="section-text">
+                        From first sketch to final deployment, I offer a focused set of services designed to bring clarity to ambitious projects. Each engagement is tailored — no templates, no shortcuts.
+                    </p>
+                </div>
 
-                <!-- 16 -->
-                <img
-                    src="assets/portf/16.png"
-                    alt="Church website"
-                    class="gallery-item"
-                    data-title="Church website"
-                    data-link="https://mscbuild.github.io/work/neon"
-                >
+                <div class="services-grid">
 
-                <!-- 17 -->
-                <img
-                    src="assets/portf/17.png"
-                    alt="Web developer"
-                    class="gallery-item"
-                    data-title="Web developer"
-                    data-link="https://mscbuild.github.io/work/afa_energy"
-                >
+                    <div class="service-card">
+                        <div class="service-number">01 / 06</div>
+                        <h3 class="service-title">Web Design</h3>
+                        <p class="service-desc">
+                            Bespoke websites and landing pages built around clear hierarchy, considered typography, and purposeful motion.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
 
-                <!-- 18 -->
-                <img
-                    src="assets/portf/18.png"
-                    alt="Business"
-                    class="gallery-item"
-                    data-title="Business"
-                    data-link="https://luxx-cfea31.webflow.io/"
-                >
+                    <div class="service-card">
+                        <div class="service-number">02 / 06</div>
+                        <h3 class="service-title">Brand Identity</h3>
+                        <p class="service-desc">
+                            Logos, visual systems, and brand guidelines that translate a company's character into a consistent, recognizable presence.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
 
-                <!-- App -->
-                <img
-                    src="assets/portf/app-1.png"
-                    alt="Cyber securety"
-                    class="gallery-item"
-                    data-title="Cyber securety"
-                    data-link="https://goo.su/D5zOLW"
-                >
+                    <div class="service-card">
+                        <div class="service-number">03 / 06</div>
+                        <h3 class="service-title">Development</h3>
+                        <p class="service-desc">
+                            Clean, performant front-end code. From hand-crafted HTML to modern frameworks — built to last and easy to maintain.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
 
-                <!-- Development -->
-                <img
-                    src="assets/portf/dev-6.png"
-                    alt="Game website"
-                    class="gallery-item"
-                    data-title="Game website"
-                    data-link="https://mscbuild.github.io/work/101"
-                >
+                    <div class="service-card">
+                        <div class="service-number">04 / 06</div>
+                        <h3 class="service-title">Interactive & 3D</h3>
+                        <p class="service-desc">
+                            WebGL, Three.js, and motion-driven experiences that turn passive visitors into engaged audiences.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
 
-            </div>
+                    <div class="service-card">
+                        <div class="service-number">05 / 06</div>
+                        <h3 class="service-title">Art Direction</h3>
+                        <p class="service-desc">
+                            Strategic visual leadership for campaigns, launches, and editorial — from concept through final asset.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
 
-            <!-- More Button Below Images -->
-            <div class="gallery-more">
-                <a href="#" class="see-more">More</a>
-            </div>
+                    <div class="service-card">
+                        <div class="service-number">06 / 06</div>
+                        <h3 class="service-title">Consulting</h3>
+                        <p class="service-desc">
+                            Design audits, technical reviews, and strategic workshops for teams looking to raise the bar on their digital product.
+                        </p>
+                        <a href="#" class="service-link">Learn more →</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =========================
+                 JOURNAL
+            ========================= -->
+
+            <section class="section" id="journal">
+
+                <div class="journal-intro">
+                    <div>
+                        <span class="section-label">Journal</span>
+                        <h2 class="section-title">Notes on craft, tools, and process.</h2>
+                    </div>
+                    <p class="section-text">
+                        Occasional writing on design systems, typography, the tools I use, and the thinking behind recent projects.
+                    </p>
+                </div>
+
+                <div class="journal-grid">
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=80&auto=format&fit=crop"
+                                alt="Typography study"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Typography</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Nov 24, 2026</span>
+                        </div>
+                        <h3 class="journal-title">The quiet power of restrained type systems</h3>
+                        <p class="journal-excerpt">
+                            Why limiting your type scale to four sizes can make every layout feel more considered — and more confident.
+                        </p>
+                    </a>
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900&q=80&auto=format&fit=crop"
+                                alt="Design process"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Process</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Oct 12, 2026</span>
+                        </div>
+                        <h3 class="journal-title">Designing in the browser: a ten-year retrospective</h3>
+                        <p class="journal-excerpt">
+                            What I've learned from a decade of skipping Figma and going straight to HTML — and when I still reach for a design tool.
+                        </p>
+                    </a>
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900&q=80&auto=format&fit=crop"
+                                alt="Interactive web"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Interactive</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Sep 03, 2026</span>
+                        </div>
+                        <h3 class="journal-title">WebGL without the weight: a practical guide</h3>
+                        <p class="journal-excerpt">
+                            How to add subtle 3D moments to a site without killing load time, battery life, or the user's patience.
+                        </p>
+                    </a>
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&auto=format&fit=crop"
+                                alt="Analytics dashboard"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Case Study</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Aug 18, 2026</span>
+                        </div>
+                        <h3 class="journal-title">Rebuilding a dashboard for 40,000 daily users</h3>
+                        <p class="journal-excerpt">
+                            Inside the 14-week redesign of a complex analytics product — and the small decisions that moved the biggest numbers.
+                        </p>
+                    </a>
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop"
+                                alt="Studio workspace"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Studio</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Jul 05, 2026</span>
+                        </div>
+                        <h3 class="journal-title">On choosing projects over clients</h3>
+                        <p class="journal-excerpt">
+                            A short reflection on saying no to safe work, and why the best briefs usually arrive uninvited.
+                        </p>
+                    </a>
+
+                    <a href="#" class="journal-card">
+                        <div class="journal-image-wrap">
+                            <img
+                                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&auto=format&fit=crop"
+                                alt="Code and tools"
+                                class="journal-image"
+                            >
+                        </div>
+                        <div class="journal-meta">
+                            <span class="journal-category">Tools</span>
+                            <span class="journal-meta-divider"></span>
+                            <span>Jun 21, 2026</span>
+                        </div>
+                        <h3 class="journal-title">The minimal stack I ship with in 2026</h3>
+                        <p class="journal-excerpt">
+                            A tour of the editors, build tools, and hosting setup I rely on — and why I keep coming back to plain HTML.
+                        </p>
+                    </a>
+
+                </div>
+            </section>
 
         </div>
-
     </main>
-
 
     <!-- =========================
          MODAL
     ========================= -->
 
-    <div
-        class="modal"
-        id="portfolioModal"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true">
-
-        <button
-            class="close"
-            id="closeModal"
-            aria-label="Close">
-            &times;
-        </button>
+    <div class="modal" id="portfolioModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <button class="close" id="closeModal" aria-label="Close">&times;</button>
+        <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous image">‹</button>
+        <button class="modal-nav modal-next" id="modalNext" aria-label="Next image">›</button>
 
         <div class="modal-box">
-
-            <img
-                src=""
-                alt=""
-                class="modal-content"
-                id="modalImage"
-            >
-
-            <div
-                class="caption"
-                id="modalCaption">
-            </div>
-
-            <a
-                href="#"
-                class="see-more"
-                id="seeMore"
-                target="_blank"
-                rel="noopener noreferrer">
-                See more
-            </a>
-
+            <img src="" alt="" class="modal-content" id="modalImage">
+            <div class="caption" id="modalCaption"></div>
+            <div class="modal-counter" id="modalCounter"></div>
+            <a href="#" class="see-more" id="seeMore" target="_blank" rel="noopener noreferrer">See more</a>
         </div>
-
     </div>
-
 
     <!-- =========================
          FOOTER
     ========================= -->
 
     <footer>
-
         <div class="footer-content">
-
-            <div class="footer-logo">
-                M.
-            </div>
-
-            <p class="footer-text">
-                © 2026 M. Portfolio. All rights reserved.
-            </p>
-
+            <div class="footer-logo">M.</div>
+            <p class="footer-text">© 2026 M. Portfolio. All rights reserved.</p>
             <ul class="footer-links">
-
-                <li>
-                    <a href="#about">About</a>
-                </li>
-
-                <li>
-                    <a href="#work">Portfolio</a>
-                </li>
-
-                <li>
-                    <a href="#services">Services</a>
-                </li>
-
-                <li>
-                    <a href="https://goo.su/Ggk7f">Contact</a>
-                </li>
-
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#journal">Journal</a></li>
+                <li><a href="https://goo.su/Ggk7f">Contact</a></li>
             </ul>
-
         </div>
-
     </footer>
-
 
     <!-- =========================
          JAVASCRIPT
     ========================= -->
 
     <script>
-
         /* =========================
            MOBILE MENU
         ========================= */
@@ -1301,34 +1314,77 @@ footer {
         const navLinks = document.getElementById("navLinks");
 
         menuBtn.addEventListener("click", function () {
-
             navLinks.classList.toggle("active");
-
             const isOpen = navLinks.classList.contains("active");
-
             menuBtn.setAttribute("aria-expanded", isOpen);
-
             menuBtn.innerHTML = isOpen ? "&times;" : "☰";
-
         });
 
-
-        /* Close mobile menu after click */
-
-        document.querySelectorAll(".nav-links a").forEach(function(link) {
-
-            link.addEventListener("click", function() {
-
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
                 navLinks.classList.remove("active");
-
                 menuBtn.setAttribute("aria-expanded", "false");
-
                 menuBtn.innerHTML = "☰";
-
             });
-
         });
 
+        /* =========================
+           CAROUSEL
+        ========================= */
+
+        const carouselTrack = document.getElementById("carouselTrack");
+        const carouselItems = Array.from(document.querySelectorAll(".carousel-item"));
+        const totalItems = carouselItems.length;
+
+        carouselItems.forEach(function (item) {
+            const clone = item.cloneNode(true);
+            carouselTrack.appendChild(clone);
+        });
+
+        const allCarouselItems = document.querySelectorAll(".carousel-item");
+
+        const carousel = document.getElementById("carousel");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const toggleBtn = document.getElementById("toggleBtn");
+        let isPaused = false;
+
+        function getCurrentTranslate() {
+            const style = window.getComputedStyle(carouselTrack);
+            const matrix = new DOMMatrix(style.transform);
+            return matrix.m41;
+        }
+
+        function shiftCarousel(direction) {
+            const current = getCurrentTranslate();
+            const itemWidth = carouselItems[0].getBoundingClientRect().width;
+            const gap = 20;
+            const step = (itemWidth + gap) * 2;
+
+            carouselTrack.style.animation = "none";
+            void carouselTrack.offsetWidth;
+            carouselTrack.style.transform = "translate3d(" + (current + direction * step) + "px, 0, 0)";
+
+            setTimeout(function () {
+                if (!isPaused) {
+                    carouselTrack.style.animation = "";
+                }
+            }, 50);
+        }
+
+        prevBtn.addEventListener("click", function () { shiftCarousel(-1); });
+        nextBtn.addEventListener("click", function () { shiftCarousel(1); });
+
+        toggleBtn.addEventListener("click", function () {
+            isPaused = !isPaused;
+            if (isPaused) {
+                carouselTrack.style.animationPlayState = "paused";
+                toggleBtn.textContent = "Play";
+            } else {
+                carouselTrack.style.animationPlayState = "running";
+                toggleBtn.textContent = "Pause";
+            }
+        });
 
         /* =========================
            MODAL
@@ -1337,121 +1393,110 @@ footer {
         const modal = document.getElementById("portfolioModal");
         const modalImage = document.getElementById("modalImage");
         const modalCaption = document.getElementById("modalCaption");
+        const modalCounter = document.getElementById("modalCounter");
         const seeMore = document.getElementById("seeMore");
         const closeModalButton = document.getElementById("closeModal");
+        const modalPrev = document.getElementById("modalPrev");
+        const modalNext = document.getElementById("modalNext");
 
-        const galleryItems = document.querySelectorAll(".gallery-item");
+        let currentModalIndex = 0;
 
+        function openModalAt(index) {
+            currentModalIndex = index;
+            const item = carouselItems[index];
+            modalImage.src = item.getAttribute("src");
+            modalImage.alt = item.getAttribute("alt");
+            modalCaption.textContent = item.getAttribute("data-title");
+            modalCounter.textContent = (index + 1) + " / " + totalItems;
+            seeMore.href = item.getAttribute("data-link");
 
-        /* Open modal */
-
-        galleryItems.forEach(function(item) {
-
-            item.addEventListener("click", function() {
-
-                const imageSrc = item.getAttribute("src");
-                const imageAlt = item.getAttribute("alt");
-                const title = item.getAttribute("data-title");
-                const link = item.getAttribute("data-link");
-
-                modalImage.src = imageSrc;
-                modalImage.alt = imageAlt;
-
-                modalCaption.textContent = title;
-
-                seeMore.href = link;
-
-                modal.classList.add("show");
-
-                modal.setAttribute("aria-hidden", "false");
-
-                document.body.style.overflow = "hidden";
-
-            });
-
-        });
-
-
-        /* Close modal */
-
-        function closeModal() {
-
-            modal.classList.remove("show");
-
-            modal.setAttribute("aria-hidden", "true");
-
-            document.body.style.overflow = "";
-
-            setTimeout(function() {
-
-                modalImage.src = "";
-
-                modalCaption.textContent = "";
-
-                seeMore.href = "#";
-
-            }, 300);
-
+            modal.classList.add("show");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
         }
 
+        function updateModal(direction) {
+            currentModalIndex = (currentModalIndex + direction + totalItems) % totalItems;
+            const item = carouselItems[currentModalIndex];
+            modalImage.style.opacity = "0";
+            setTimeout(function () {
+                modalImage.src = item.getAttribute("src");
+                modalImage.alt = item.getAttribute("alt");
+                modalCaption.textContent = item.getAttribute("data-title");
+                modalCounter.textContent = (currentModalIndex + 1) + " / " + totalItems;
+                seeMore.href = item.getAttribute("data-link");
+                modalImage.style.opacity = "1";
+            }, 150);
+        }
+
+        modalImage.style.transition = "opacity 0.2s ease";
+
+        allCarouselItems.forEach(function (item) {
+            item.addEventListener("click", function () {
+                const src = item.getAttribute("src");
+                const title = item.getAttribute("data-title");
+                const idx = carouselItems.findIndex(function (orig) {
+                    return orig.getAttribute("src") === src &&
+                           orig.getAttribute("data-title") === title;
+                });
+                if (idx !== -1) openModalAt(idx);
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove("show");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            setTimeout(function () {
+                modalImage.src = "";
+                modalCaption.textContent = "";
+                modalCounter.textContent = "";
+                seeMore.href = "#";
+            }, 300);
+        }
 
         closeModalButton.addEventListener("click", closeModal);
+        modalPrev.addEventListener("click", function () { updateModal(-1); });
+        modalNext.addEventListener("click", function () { updateModal(1); });
 
-
-        /* Close when clicking outside image */
-
-        modal.addEventListener("click", function(event) {
-
-            if (event.target === modal) {
-
-                closeModal();
-
-            }
-
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) closeModal();
         });
 
-
-        /* Close with ESC */
-
-        document.addEventListener("keydown", function(event) {
-
-            if (event.key === "Escape" && modal.classList.contains("show")) {
-
-                closeModal();
-
-            }
-
+        document.addEventListener("keydown", function (event) {
+            if (!modal.classList.contains("show")) return;
+            if (event.key === "Escape") closeModal();
+            if (event.key === "ArrowLeft") updateModal(-1);
+            if (event.key === "ArrowRight") updateModal(1);
         });
-
 
         /* =========================
-           NAVBAR ACTIVE LINK
+           NAVBAR ACTIVE LINK (scroll spy)
         ========================= */
 
-        const sections = document.querySelectorAll("main, footer");
+        const sectionIds = ["about", "work", "services", "journal"];
 
-        window.addEventListener("scroll", function() {
-
+        function updateActiveLink() {
             const scrollPosition = window.scrollY + 150;
+            let currentId = "about";
 
-            document.querySelectorAll(".nav-links a").forEach(function(link) {
-
-                link.classList.remove("active");
-
+            sectionIds.forEach(function (id) {
+                const section = document.getElementById(id);
+                if (section && section.offsetTop <= scrollPosition) {
+                    currentId = id;
+                }
             });
 
-            if (scrollPosition >= 0) {
-
-                const workLink = document.querySelector('.nav-links a[href="#work"]');
-
-                if (workLink) {
-                    workLink.classList.add("active");
+            document.querySelectorAll(".nav-links a").forEach(function (link) {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + currentId) {
+                    link.classList.add("active");
                 }
+            });
+        }
 
-            }
-
-        });
-
+        window.addEventListener("scroll", updateActiveLink);
+        updateActiveLink();
     </script>
 
 </body>
